@@ -14,6 +14,45 @@ window.GIE_DATA = {
     session: "2026-27",
   },
 
+  accreditations: [
+    {
+      code: "NAAC A",
+      label: "NAAC 'A' Grade",
+      desc: "Partner colleges recognized for quality academic standards & infrastructure",
+    },
+    {
+      code: "AICTE",
+      label: "AICTE Approved",
+      desc: "Approved technical, engineering & management programs across India",
+    },
+    {
+      code: "NIRF",
+      label: "NIRF Ranked",
+      desc: "Guidance toward institutions featured in national ranking frameworks",
+    },
+  ],
+
+  offices: [
+    {
+      type: "Head Office",
+      city: "Delhi Office",
+      address: "Academic Plaza, Golf Link DDA, Dwarka, New Delhi – 110077",
+      phoneDisplay: "+91 7364945526",
+      phoneHref: "+917364945526",
+      email: "admission@globalindiaeducation.com",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Academic+Plaza+Golf+Link+DDA+Dwarka+New+Delhi+110077",
+    },
+    {
+      type: "Branch Office",
+      city: "Siliguri Office",
+      address: "Opposite Vedant Coaching Classes, Baghajatin Colony, Pradhan Nagar, Siliguri, West Bengal – 734003",
+      phoneDisplay: "+91 7364945526",
+      phoneHref: "+917364945526",
+      email: "admission@globalindiaeducation.com",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pradhan+Nagar+Baghajatin+Colony+Siliguri+West+Bengal+734003",
+    },
+  ],
+
   regularCourses: [
     {
       id: "btech",

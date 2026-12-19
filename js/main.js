@@ -88,8 +88,18 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
 
+      const genderEl = form.querySelector('input[name="q_gender"]:checked');
+      if (!genderEl) {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "Please select Male or Female for free counselling.";
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        return;
+      }
+
       const payload = {
         full_name: document.getElementById("q_name").value.trim(),
+        gender: genderEl.value,
         phone: document.getElementById("q_phone").value.trim(),
         city: document.getElementById("q_city").value.trim(),
         course: document.getElementById("q_course").value,

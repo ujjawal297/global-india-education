@@ -40,10 +40,10 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
         <a href="index.html#courses">Courses</a>
         <a href="index.html#online-courses">Online Degrees</a>
         <a href="enquiry.html" class="active">Enquiry Portal</a>
-        <a href="admin.html">Admin</a>
       </nav>
 
       <div class="nav-actions">
@@ -99,6 +99,19 @@
                   <div class="field">
                     <label for="f_name">Student Full Name <span class="req">*</span></label>
                     <input class="input" id="f_name" name="full_name" type="text" placeholder="Enter your full name" required />
+                  </div>
+                  <div class="field">
+                    <label>Gender (Free Counselling) <span class="req">*</span></label>
+                    <div class="gender-pills">
+                      <div class="gender-option">
+                        <input type="radio" id="f_male" name="gender" value="Male" required />
+                        <label for="f_male">Male</label>
+                      </div>
+                      <div class="gender-option">
+                        <input type="radio" id="f_female" name="gender" value="Female" />
+                        <label for="f_female">Female</label>
+                      </div>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="f_phone">Mobile Number (WhatsApp Preferred) <span class="req">*</span></label>
@@ -363,9 +376,23 @@
             </ul>
           </div>
 
+          <div class="card">
+            <h3 style="font-size:16.5px;margin-bottom:12px;">Our Offices</h3>
+            <div style="font-size:13.2px;color:var(--ink-muted);display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <span class="badge badge-navy" style="margin-bottom:4px;">Head Office</span><br />
+                <strong style="color:var(--navy-900);">Delhi Office:</strong> Academic Plaza, Golf Link DDA, Dwarka, New Delhi – 110077
+              </div>
+              <div style="padding-top:10px;border-top:1px solid var(--border);">
+                <span class="badge badge-gold" style="margin-bottom:4px;">Branch Office</span><br />
+                <strong style="color:var(--navy-900);">Siliguri Office:</strong> Opposite Vedant Coaching Classes, Baghajatin Colony, Pradhan Nagar, Siliguri, West Bengal – 734003
+              </div>
+            </div>
+          </div>
+
           <div class="card" style="text-align:center;">
             <img src="assets/logo-full.jpg" alt="Global India Education — Study in India" style="width:155px;margin:0 auto 10px;" />
-            <p style="font-size:13px;color:var(--ink-light);">Your Career... Our Priority...</p>
+            <p style="font-size:13px;color:var(--ink-light);">NAAC A • AICTE • NIRF Colleges</p>
           </div>
         </aside>
       </div>

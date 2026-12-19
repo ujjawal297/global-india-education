@@ -72,6 +72,7 @@ def init_db() -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 ref_id TEXT UNIQUE NOT NULL,
                 full_name TEXT NOT NULL,
+                gender TEXT DEFAULT '',
                 phone TEXT NOT NULL,
                 email TEXT,
                 city TEXT,
@@ -110,6 +111,11 @@ def init_db() -> None:
             )
             """
         )
+        # Safe schema migration for existing DBs
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(enquiries)").fetchall()}
+        if "gender" not in cols:
+            conn.execute("ALTER TABLE enquiries ADD COLUMN gender TEXT DEFAULT ''")
+
         # Seed a few realistic sample enquiries if database is completely empty
         count = conn.execute("SELECT COUNT(*) FROM enquiries").fetchone()[0]
         if count == 0:
@@ -254,6 +260,7 @@ def row_to_dict(row: sqlite3.Row, include_private: bool = True) -> dict:
         "id": row["id"],
         "ref_id": row["ref_id"],
         "full_name": row["full_name"],
+        "gender": (row["gender"] if "gender" in row.keys() else "") or "",
         "phone": row["phone"],
         "email": row["email"] or "",
         "city": row["city"] or "",
@@ -424,6 +431,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
     def handle_create_enquiry(self):
         data = self.read_json()
         full_name = str(data.get("full_name", "")).strip()[:120]
+        gender = str(data.get("gender", "")).strip()[:30]
         raw_phone = str(data.get("phone", "")).strip()[:24]
         phone = normalize_phone(raw_phone)
         email = str(data.get("email", "")).strip()[:160]
@@ -465,16 +473,16 @@ class GIEHandler(SimpleHTTPRequestHandler):
                 cur = conn.execute(
                     """
                     INSERT INTO enquiries (
-                        ref_id, full_name, phone, email, city, state,
+                        ref_id, full_name, gender, phone, email, city, state,
                         qualification, passing_year, percentage, course,
                         study_mode, preferred_session, loan_required, placement_info,
                         preferred_contact, preferred_time, message, source,
                         status, counselor_notes, assigned_to, follow_up_date,
                         created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', 'Mr. Karn', '', ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', 'Mr. Karn', '', ?, ?)
                     """,
                     (
-                        ref_id, full_name, phone, email, city, state,
+                        ref_id, full_name, gender, phone, email, city, state,
                         qualification, passing_year, percentage, course,
                         study_mode, preferred_session, loan_required, placement_info,
                         preferred_contact, preferred_time, message, source,
@@ -748,7 +756,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
         buf = io.StringIO()
         writer = csv.writer(buf)
         writer.writerow([
-            "Ref ID", "Full Name", "Phone", "Email", "City", "State",
+            "Ref ID", "Full Name", "Gender", "Phone", "Email", "City", "State",
             "Qualification", "Passing Year", "Score", "Course", "Study Mode",
             "Session", "Loan Required", "Placement Info", "Preferred Contact",
             "Preferred Time", "Status", "Assigned To", "Follow-Up Date",
@@ -756,7 +764,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
         ])
         for r in rows:
             writer.writerow([
-                r["ref_id"], r["full_name"], r["phone"], r["email"], r["city"], r["state"],
+                r["ref_id"], r["full_name"], (r["gender"] if "gender" in r.keys() else ""), r["phone"], r["email"], r["city"], r["state"],
                 r["qualification"], r["passing_year"], r["percentage"], r["course"], r["study_mode"],
                 r["preferred_session"], "Yes" if r["loan_required"] else "No",
                 "Yes" if r["placement_info"] else "No", r["preferred_contact"],

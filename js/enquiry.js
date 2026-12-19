@@ -157,9 +157,19 @@
       btn.disabled = true;
       btn.textContent = "Submitting Enquiry...";
 
+      const genderEl = form.querySelector('input[name="gender"]:checked');
+      if (!genderEl) {
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = "Please select Male or Female for free counselling.";
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        return;
+      }
+
       const modeEl = form.querySelector('input[name="study_mode"]:checked');
       const payload = {
         full_name: document.getElementById("f_name").value.trim(),
+        gender: genderEl.value,
         phone: document.getElementById("f_phone").value.trim(),
         email: document.getElementById("f_email").value.trim(),
         city: document.getElementById("f_city").value.trim(),
@@ -187,6 +197,7 @@
         document.getElementById("recRefId").textContent = enq.ref_id;
         document.getElementById("receiptDetails").innerHTML = `
           <div class="detail-item"><small>Student Name</small><strong>${esc(enq.full_name)}</strong></div>
+          <div class="detail-item"><small>Gender</small><strong>${esc(enq.gender || "—")}</strong></div>
           <div class="detail-item"><small>Mobile Number</small><strong>+91-${esc(enq.phone)}</strong></div>
           <div class="detail-item"><small>Course Selected</small><strong>${esc(enq.course)}</strong></div>
           <div class="detail-item"><small>Study Mode</small><strong>${esc(enq.study_mode)}</strong></div>

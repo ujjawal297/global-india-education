@@ -48,9 +48,9 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
         <a href="#courses">Courses</a>
         <a href="#online-courses">Online Degrees</a>
-        <a href="#why-us">Why Us</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -127,6 +127,20 @@
               <div class="field col-span-2">
                 <label for="q_name">Full Name <span class="req">*</span></label>
                 <input class="input" id="q_name" name="full_name" type="text" placeholder="e.g. Rahul Kumar" required />
+              </div>
+
+              <div class="field col-span-2">
+                <label>Gender (Free Counselling) <span class="req">*</span></label>
+                <div class="gender-pills">
+                  <div class="gender-option">
+                    <input type="radio" id="q_male" name="q_gender" value="Male" required />
+                    <label for="q_male">Male</label>
+                  </div>
+                  <div class="gender-option">
+                    <input type="radio" id="q_female" name="q_gender" value="Female" />
+                    <label for="q_female">Female</label>
+                  </div>
+                </div>
               </div>
 
               <div class="field">
@@ -215,6 +229,36 @@
           <div>
             <strong>Financial Loan Support</strong>
             <span>Higher education loan guidance available</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner College Standards: NAAC A | AICTE | NIRF -->
+    <section class="accreditation-strip" aria-label="NAAC A, AICTE and NIRF recognition">
+      <div class="container">
+        <div class="accreditation-head">Admissions Guidance to Recognized Partner Colleges Across India</div>
+        <div class="accreditation-grid">
+          <div class="accred-card">
+            <div class="accred-seal">NAAC A</div>
+            <div>
+              <strong>NAAC 'A' Grade Colleges</strong>
+              <span>Institutions recognized for strong academic quality &amp; campus standards</span>
+            </div>
+          </div>
+          <div class="accred-card">
+            <div class="accred-seal">AICTE</div>
+            <div>
+              <strong>AICTE Approved Programs</strong>
+              <span>Approved engineering, diploma, IT &amp; management degrees nationwide</span>
+            </div>
+          </div>
+          <div class="accred-card">
+            <div class="accred-seal">NIRF</div>
+            <div>
+              <strong>NIRF Ranked Campuses</strong>
+              <span>Shortlist top private colleges featured in national rankings</span>
+            </div>
           </div>
         </div>
       </div>
@@ -355,62 +399,119 @@
       </div>
     </section>
 
-    <!-- About & Contact Section -->
+    <!-- About & Campus Preview + Head / Branch Offices -->
     <section class="section section-alt" id="contact">
-      <div class="container about-grid">
-        <div class="logo-showcase">
-          <img src="assets/logo-full.jpg" alt="Global India Education — Study in India official logo" />
-          <p style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--navy-900);">Global India Education</p>
-          <p style="color:var(--ink-light);font-size:14px;margin-top:4px;">Direct Admission in Top Private Colleges</p>
-          <div style="margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <span class="badge badge-navy">Regular Courses</span>
-            <span class="badge badge-gold">Online Degrees</span>
-            <span class="badge badge-green">Loan Support</span>
+      <div class="container">
+        <div class="about-grid" style="margin-bottom:48px;">
+          <div class="about-photo-frame">
+            <img src="assets/about-students.jpg" alt="Smiling Indian university students walking on campus" />
+            <div class="about-photo-caption">
+              <div>
+                <strong>Global India Education — Study in India</strong>
+                <span>Free Counselling for Male &amp; Female Students</span>
+              </div>
+              <a href="about.html" class="btn btn-gold btn-sm">About Us →</a>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">About Us &amp; Contact Desk</span>
+            <h2 style="font-size:clamp(1.8rem, 2.8vw, 2.4rem);font-weight:800;margin-top:12px;">Your Career... Our Priority...</h2>
+            <p style="color:var(--ink-muted);margin-top:12px;">
+              We guide students toward top <strong>NAAC A</strong>, <strong>AICTE</strong> approved, and <strong>NIRF</strong> ranked private colleges across India — offering honest free counseling, education loan guidance, and 100% placement assistance.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-tile">
+                <div class="contact-tile-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                </div>
+                <div>
+                  <small>Contact Person</small>
+                  <strong>Mr. Karn</strong>
+                </div>
+              </div>
+
+              <div class="contact-tile">
+                <div class="contact-tile-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <small>Call / WhatsApp</small>
+                  <a href="tel:+917364945526">+91 7364945526</a>
+                </div>
+              </div>
+
+              <div class="contact-tile col-span-2">
+                <div class="contact-tile-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <small>Admission Email</small>
+                  <a href="mailto:admission@globalindiaeducation.com">admission@globalindiaeducation.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+              <a href="about.html" class="btn btn-primary">Read More About Us</a>
+              <a href="enquiry.html" class="btn btn-outline">Open Enquiry Portal</a>
+            </div>
           </div>
         </div>
 
-        <div>
-          <span class="eyebrow">Direct Contact Desk</span>
-          <h2 style="font-size:clamp(1.8rem, 2.8vw, 2.4rem);font-weight:800;margin-top:12px;">Speak Directly With Our Admission Desk</h2>
-          <p style="color:var(--ink-muted);margin-top:12px;">
-            Whether you are exploring undergraduate options right after 10th/12th or planning a postgraduate regular or online degree, we are here to guide you clearly and promptly.
-          </p>
-
-          <div class="contact-cards">
-            <div class="contact-tile">
-              <div class="contact-tile-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-              </div>
-              <div>
-                <small>Contact Person</small>
-                <strong>Mr. Karn</strong>
-              </div>
+        <!-- Campus Photos Strip -->
+        <div class="gallery-grid" style="margin-bottom:44px;">
+          <article class="gallery-card">
+            <img src="assets/campus-main.jpg" alt="Modern Indian private university building and green campus" />
+            <div class="gallery-card-body">
+              <h3>Modern Partner Campuses</h3>
+              <p>NAAC A, AICTE &amp; NIRF recognized campuses across India.</p>
             </div>
-
-            <div class="contact-tile">
-              <div class="contact-tile-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div>
-                <small>Call / WhatsApp</small>
-                <a href="tel:+917364945526">+91-7364945526</a>
-              </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/campus-library.jpg" alt="Indian college students studying in a modern university library" />
+            <div class="gallery-card-body">
+              <h3>Vibrant Student Life</h3>
+              <p>Collaborative libraries, study halls, and research spaces.</p>
             </div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/about-students.jpg" alt="Happy college students walking together on campus" />
+            <div class="gallery-card-body">
+              <h3>Bright Futures Together</h3>
+              <p>Dedicated guidance from counseling to 100% placement support.</p>
+            </div>
+          </article>
+        </div>
 
-            <div class="contact-tile col-span-2">
-              <div class="contact-tile-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </div>
-              <div>
-                <small>Admission Email</small>
-                <a href="mailto:admission@globalindiaeducation.com">admission@globalindiaeducation.com</a>
-              </div>
+        <!-- Head Office & Branch Office -->
+        <div class="section-head" style="margin-bottom:24px;">
+          <span class="eyebrow">Visit Our Offices</span>
+          <h2>Head Office &amp; Branch Office</h2>
+        </div>
+
+        <div class="offices-grid">
+          <div class="office-card">
+            <span class="badge badge-navy" style="align-self:flex-start;">Head Office</span>
+            <h3>Delhi Office</h3>
+            <p class="office-address">Academic Plaza, Golf Link DDA, Dwarka,<br />New Delhi – 110077</p>
+            <div class="office-meta">
+              <a href="tel:+917364945526">📞 +91 7364945526</a>
+              <a href="mailto:admission@globalindiaeducation.com">✉ admission@globalindiaeducation.com</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Academic+Plaza+Golf+Link+DDA+Dwarka+New+Delhi+110077" target="_blank" rel="noopener" style="color:var(--blue-700);font-size:13.5px;">Open in Google Maps →</a>
             </div>
           </div>
 
-          <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;">
-            <a href="enquiry.html" class="btn btn-primary">Submit Full Enquiry</a>
-            <a href="enquiry.html#track" class="btn btn-outline">Track Existing Enquiry</a>
+          <div class="office-card office-branch">
+            <span class="badge badge-gold" style="align-self:flex-start;">Branch Office</span>
+            <h3>Siliguri Office</h3>
+            <p class="office-address">Opposite Vedant Coaching Classes, Baghajatin Colony,<br />Pradhan Nagar, Siliguri, West Bengal – 734003</p>
+            <div class="office-meta">
+              <a href="tel:+917364945526">📞 +91 7364945526</a>
+              <a href="mailto:admission@globalindiaeducation.com">✉ admission@globalindiaeducation.com</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Pradhan+Nagar+Baghajatin+Colony+Siliguri+West+Bengal+734003" target="_blank" rel="noopener" style="color:var(--blue-700);font-size:13.5px;">Open in Google Maps →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -449,6 +550,7 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
           <li><a href="#courses">Courses Offered</a></li>
           <li><a href="#online-courses">Online Courses</a></li>
           <li><a href="enquiry.html">Enquiry Portal</a></li>
@@ -470,12 +572,12 @@
       </div>
 
       <div>
-        <h4>Contact Us</h4>
-        <ul>
-          <li><strong>Contact Person:</strong> Mr. Karn</li>
-          <li><a href="tel:+917364945526">📞 +91-7364945526</a></li>
+        <h4>Our Offices</h4>
+        <ul style="font-size:13.2px;gap:10px;">
+          <li><strong>Head Office (Delhi):</strong> Academic Plaza, Golf Link DDA, Dwarka, New Delhi – 110077</li>
+          <li><strong>Branch Office (Siliguri):</strong> Opp. Vedant Coaching Classes, Baghajatin Colony, Pradhan Nagar, Siliguri, WB – 734003</li>
+          <li><a href="tel:+917364945526">📞 +91 7364945526 (Mr. Karn)</a></li>
           <li><a href="mailto:admission@globalindiaeducation.com">✉ admission@globalindiaeducation.com</a></li>
-          <li><a href="https://wa.me/917364945526" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></li>
         </ul>
       </div>
     </div>

@@ -126,7 +126,7 @@
           <tr>
             <td><span class="ref-code">${esc(r.ref_id)}</span></td>
             <td>
-              <strong>${esc(r.full_name)}</strong><br />
+              <strong>${esc(r.full_name)}</strong>${r.gender ? ` <span class="badge badge-slate" style="font-size:10.5px;padding:2px 7px;">${esc(r.gender)}</span>` : ""}<br />
               <small style="color:var(--ink-light);">+91-${esc(r.phone)}</small>
             </td>
             <td>
@@ -175,6 +175,7 @@
 
         <div class="detail-grid" style="margin-bottom:18px;">
           <div class="detail-item"><small>Course</small><strong>${esc(r.course)}</strong></div>
+          <div class="detail-item"><small>Gender</small><strong>${esc(r.gender || "—")}</strong></div>
           <div class="detail-item"><small>Study Mode</small><strong>${esc(r.study_mode)}</strong></div>
           <div class="detail-item"><small>Location</small><strong>${esc([r.city, r.state].filter(Boolean).join(", ") || "—")}</strong></div>
           <div class="detail-item"><small>Qualification</small><strong>${esc(r.qualification || "—")} ${r.percentage ? `(${esc(r.percentage)})` : ""}</strong></div>
@@ -285,9 +286,9 @@
   document.getElementById("exportCsvBtn")?.addEventListener("click", () => {
     if (window.GIE_API.mode === "local") {
       // Client-side CSV export in offline demo mode
-      const headers = ["Ref ID", "Name", "Phone", "Email", "City", "State", "Course", "Mode", "Status", "Loan", "Created"];
+      const headers = ["Ref ID", "Name", "Gender", "Phone", "Email", "City", "State", "Course", "Mode", "Status", "Loan", "Created"];
       const rows = currentEnquiries.map((r) => [
-        r.ref_id, r.full_name, r.phone, r.email, r.city, r.state, r.course, r.study_mode, r.status, r.loan_required ? "Yes" : "No", r.created_at,
+        r.ref_id, r.full_name, r.gender || "", r.phone, r.email, r.city, r.state, r.course, r.study_mode, r.status, r.loan_required ? "Yes" : "No", r.created_at,
       ]);
       const csv = [headers, ...rows].map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
