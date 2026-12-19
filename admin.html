@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counselor Admin Portal — Global India Education</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-crest.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-crest.jpg" alt="Global India Education Logo" class="brand-crest" />
+        <span class="brand-text">
+          <span class="brand-name">Global India Education</span>
+          <span class="brand-sub">Counselor <span class="in-orange">Admin</span> <span class="in-green">Desk</span></span>
+        </span>
+      </a>
+
+      <div class="nav-actions" style="display:flex;">
+        <a href="index.html" class="btn btn-outline btn-sm">Website</a>
+        <a href="enquiry.html" class="btn btn-outline btn-sm">Enquiry Portal</a>
+        <button type="button" class="btn btn-danger btn-sm hidden" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <img src="assets/logo-full.jpg" alt="Global India Education logo" />
+      <h1 style="font-size:22px;text-align:center;">Counselor Portal Login</h1>
+      <p style="font-size:14px;color:var(--ink-light);text-align:center;margin-top:4px;margin-bottom:22px;">
+        Manage student enquiries, counseling notes, statuses &amp; CSV exports.
+      </p>
+
+      <div id="loginAlert" class="hidden"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="adminEmail">Counselor Email</label>
+          <input class="input" id="adminEmail" type="email" value="karn@globalindiaeducation.com" required />
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="adminPassword">Password</label>
+          <input class="input" id="adminPassword" type="password" placeholder="Enter counselor password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Sign In to Dashboard</button>
+      </form>
+
+      <div class="alert alert-info" style="margin-top:18px;margin-bottom:0;font-size:12.5px;">
+        <div>
+          <strong>Demo Credentials:</strong><br />
+          Email: <code>karn@globalindiaeducation.com</code><br />
+          Password: <code>GIE@2026</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="portal-wrap hidden" id="dashboardView" style="min-height:calc(100vh - 140px);">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;">
+        <div>
+          <h1 style="font-size:26px;">Enquiry Management Dashboard</h1>
+          <p style="color:var(--ink-muted);font-size:14.5px;margin-top:4px;">Signed in as <strong id="adminUserLabel">Mr. Karn</strong> • Real-time student enquiry records</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn btn-gold btn-sm" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Filters & Table Card -->
+      <div class="card">
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <input type="search" class="input" id="adminSearch" placeholder="Search name, ref ID, phone, course, city..." style="max-width:300px;" />
+            <select class="select" id="filterStatus" style="max-width:200px;">
+              <option value="All">All Statuses</option>
+              <option>New</option>
+              <option>Counseling Scheduled</option>
+              <option>Follow-Up</option>
+              <option>Documents Pending</option>
+              <option>Admission Confirmed</option>
+              <option>Closed</option>
+            </select>
+            <select class="select" id="filterMode" style="max-width:190px;">
+              <option value="All">All Study Modes</option>
+              <option>Regular / On-Campus</option>
+              <option>Online Degree</option>
+              <option>Not Sure Yet</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-size:13.5px;font-weight:600;background:#fff;cursor:pointer;height:42px;">
+              <input type="checkbox" id="filterLoan" style="accent-color:var(--navy-900);" />
+              Loan Only
+            </label>
+          </div>
+          <span id="resultCount" style="font-size:13px;font-weight:600;color:var(--ink-light);">0 enquiries</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Student</th>
+                <th>Course &amp; Mode</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Enquiry Detail / Update Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="detailDrawer" role="dialog" aria-modal="true" aria-label="Manage enquiry">
+    <div class="drawer-panel">
+      <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="Close drawer">✕</button>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+

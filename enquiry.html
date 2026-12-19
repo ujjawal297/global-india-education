@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Enquiry Portal — Global India Education</title>
+  <meta name="description" content="Submit your admission enquiry or track your existing application status with Global India Education." />
+  <link rel="icon" type="image/jpeg" href="assets/logo-crest.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-pill">Free Career Counseling</span>
+        <a href="tel:+917364945526">+91-7364945526 (Mr. Karn)</a>
+        <a href="mailto:admission@globalindiaeducation.com">admission@globalindiaeducation.com</a>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html">← Back to Website</a>
+        <a href="admin.html">Counselor Login</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-crest.jpg" alt="Global India Education Logo" class="brand-crest" />
+        <span class="brand-text">
+          <span class="brand-name">Global India Education</span>
+          <span class="brand-sub">Study in <span class="in-orange">IN</span>D<span class="in-green">IA</span></span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#courses">Courses</a>
+        <a href="index.html#online-courses">Online Degrees</a>
+        <a href="enquiry.html" class="active">Enquiry Portal</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+917364945526" class="btn btn-outline btn-sm">Call Mr. Karn</a>
+        <a href="https://wa.me/917364945526" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow eyebrow-dark">Official Admission Helpdesk</span>
+      <h1>Student Enquiry Portal</h1>
+      <p>Submit a detailed enquiry for direct admission or online degrees to receive an instant Reference ID, or track the live status of an existing enquiry.</p>
+    </div>
+  </section>
+
+  <main class="portal-wrap">
+    <div class="container">
+      <div class="portal-tabs" role="tablist">
+        <button type="button" class="portal-tab active" data-portal-tab="submit" id="tabSubmitBtn" role="tab" aria-selected="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+          New Admission Enquiry
+        </button>
+        <button type="button" class="portal-tab" data-portal-tab="track" id="tabTrackBtn" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Track Enquiry Status
+        </button>
+      </div>
+
+      <div id="storageModeBanner" class="alert alert-info hidden">
+        <strong>Static Demo Mode:</strong> This portal is running without the Python backend (e.g., on GitHub Pages or locally). Enquiries are saved in your browser's local storage so you can test submission, Reference IDs, tracking, and the admin dashboard. Run <code>python3 server.py</code> for shared SQLite storage.
+      </div>
+
+      <div class="portal-grid">
+        <!-- Main Panel -->
+        <div>
+          <!-- SUBMIT ENQUIRY PANEL -->
+          <div id="submitPanel">
+            <div class="card" id="enquiryFormCard">
+              <div id="enquiryAlert" class="hidden"></div>
+
+              <form id="fullEnquiryForm" novalidate>
+                <div class="form-section-title">
+                  <span class="form-section-num">1</span>
+                  Personal Details
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="f_name">Student Full Name <span class="req">*</span></label>
+                    <input class="input" id="f_name" name="full_name" type="text" placeholder="Enter your full name" required />
+                  </div>
+                  <div class="field">
+                    <label for="f_phone">Mobile Number (WhatsApp Preferred) <span class="req">*</span></label>
+                    <input class="input" id="f_phone" name="phone" type="tel" placeholder="10-digit mobile number" required />
+                  </div>
+                  <div class="field">
+                    <label for="f_email">Email Address</label>
+                    <input class="input" id="f_email" name="email" type="email" placeholder="you@example.com" />
+                    <span class="field-hint">Used to verify &amp; track your enquiry status</span>
+                  </div>
+                  <div class="field">
+                    <label for="f_city">City / District <span class="req">*</span></label>
+                    <input class="input" id="f_city" name="city" type="text" placeholder="e.g. Patna, Ranchi, Delhi" required />
+                  </div>
+                  <div class="field col-span-2">
+                    <label for="f_state">State <span class="req">*</span></label>
+                    <select class="select" id="f_state" name="state" required>
+                      <option value="">— Select your state —</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-section-title">
+                  <span class="form-section-num">2</span>
+                  Academic Background
+                </div>
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="f_qual">Highest Qualification</label>
+                    <select class="select" id="f_qual" name="qualification">
+                      <option value="">— Select —</option>
+                      <option>10th Passed</option>
+                      <option>12th Appearing</option>
+                      <option>12th Passed (PCM)</option>
+                      <option>12th Passed (PCB)</option>
+                      <option>12th Passed (Commerce / Arts)</option>
+                      <option>Diploma Holder</option>
+                      <option>Graduate (Final Year)</option>
+                      <option>Graduate (Passed)</option>
+                      <option>Postgraduate</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f_year">Passing Year</label>
+                    <input class="input" id="f_year" name="passing_year" type="text" placeholder="e.g. 2026" maxlength="4" />
+                  </div>
+                  <div class="field">
+                    <label for="f_pct">Percentage / CGPA</label>
+                    <input class="input" id="f_pct" name="percentage" type="text" placeholder="e.g. 78% or 8.2" />
+                  </div>
+                </div>
+
+                <div class="form-section-title">
+                  <span class="form-section-num">3</span>
+                  Course &amp; Study Preferences
+                </div>
+                <div class="form-grid">
+                  <div class="field col-span-2">
+                    <label>Preferred Study Mode <span class="req">*</span></label>
+                    <div class="mode-selector">
+                      <div class="mode-option">
+                        <input type="radio" id="mode_reg" name="study_mode" value="Regular / On-Campus" checked />
+                        <label for="mode_reg">Regular / On-Campus</label>
+                      </div>
+                      <div class="mode-option">
+                        <input type="radio" id="mode_onl" name="study_mode" value="Online Degree" />
+                        <label for="mode_onl">Online Degree</label>
+                      </div>
+                      <div class="mode-option">
+                        <input type="radio" id="mode_ns" name="study_mode" value="Not Sure Yet" />
+                        <label for="mode_ns">Not Sure Yet</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="f_course">Course of Interest <span class="req">*</span></label>
+                    <select class="select" id="f_course" name="course" required>
+                      <option value="">— Select course —</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="f_session">Admission Session</label>
+                    <select class="select" id="f_session" name="preferred_session">
+                      <option value="2026-27">2026-27 (Current)</option>
+                      <option value="2027-28">2027-28 (Upcoming)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-span-2 checkbox-grid">
+                    <label class="check-card">
+                      <input type="checkbox" id="f_loan" name="loan_required" />
+                      <div>
+                        <strong>Education Loan Assistance</strong>
+                        <span>Get financial support guidance &amp; fee options</span>
+                      </div>
+                    </label>
+                    <label class="check-card">
+                      <input type="checkbox" id="f_placement" name="placement_info" checked />
+                      <div>
+                        <strong>Placement &amp; Package Details</strong>
+                        <span>Share campus recruitment &amp; placement highlights</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-section-title">
+                  <span class="form-section-num">4</span>
+                  Counseling Schedule &amp; Questions
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="f_contact">Preferred Contact Mode</label>
+                    <select class="select" id="f_contact" name="preferred_contact">
+                      <option>Phone Call</option>
+                      <option>WhatsApp</option>
+                      <option>Email</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f_time">Best Time to Call</label>
+                    <select class="select" id="f_time" name="preferred_time">
+                      <option>Anytime (10 AM - 7 PM)</option>
+                      <option>Morning (10 AM - 1 PM)</option>
+                      <option>Afternoon (1 PM - 4 PM)</option>
+                      <option>Evening (4 PM - 7 PM)</option>
+                    </select>
+                  </div>
+                  <div class="field col-span-2">
+                    <label for="f_msg">Preferred Location / Questions / Remarks</label>
+                    <textarea class="textarea" id="f_msg" name="message" placeholder="Tell us about your preferred city/college, budget range, hostel needs, or any specific question..."></textarea>
+                  </div>
+                </div>
+
+                <div style="margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-gold btn-lg" id="submitEnquiryBtn">
+                    Submit Admission Enquiry
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button type="reset" class="btn btn-outline">Reset Form</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Success Receipt Slip (shown after submission) -->
+            <div class="receipt-card hidden" id="receiptCard">
+              <div class="receipt-head">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <img src="assets/logo-crest.jpg" alt="Global India Education" style="width:58px;height:58px;border-radius:50%;border:1px solid var(--border);" />
+                  <div>
+                    <span class="badge badge-green">Enquiry Submitted Successfully</span>
+                    <h2 style="font-size:22px;margin-top:6px;">Admission Enquiry Slip</h2>
+                    <p style="font-size:13.5px;color:var(--ink-light);">Save your Reference ID to track live counseling updates.</p>
+                  </div>
+                </div>
+                <div class="ref-box">
+                  <small>Reference ID</small>
+                  <strong id="recRefId">GIE-2026-0000</strong>
+                </div>
+              </div>
+
+              <div class="detail-grid" id="receiptDetails"></div>
+
+              <div class="alert alert-info">
+                <div>
+                  <strong>What happens next?</strong> Our admission counselor <strong>Mr. Karn</strong> will reach out via your preferred contact mode to provide free career counseling, college comparisons, and loan guidance.
+                </div>
+              </div>
+
+              <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="printReceiptBtn">Print / Save Slip</button>
+                <button type="button" class="btn btn-outline" id="copyRefBtn">Copy Reference ID</button>
+                <button type="button" class="btn btn-outline" id="trackThisBtn">Track Status Now</button>
+                <button type="button" class="btn btn-outline" id="newEnquiryBtn">Submit Another</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK ENQUIRY PANEL -->
+          <div id="trackPanel" class="hidden">
+            <div class="card">
+              <h2 style="font-size:22px;font-weight:800;">Track Your Enquiry Status</h2>
+              <p style="color:var(--ink-muted);margin-top:6px;margin-bottom:20px;">
+                Enter the Reference ID you received after submitting your enquiry along with your registered 10-digit phone number or email address.
+              </p>
+
+              <div id="trackAlert" class="hidden"></div>
+
+              <form id="trackForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="t_ref">Reference ID <span class="req">*</span></label>
+                    <input class="input" id="t_ref" type="text" placeholder="e.g. GIE-2026-0001" required style="text-transform:uppercase;" />
+                  </div>
+                  <div class="field">
+                    <label for="t_contact">Registered Phone or Email <span class="req">*</span></label>
+                    <input class="input" id="t_contact" type="text" placeholder="e.g. 9876543210" required />
+                  </div>
+                  <div class="col-span-2" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                    <button type="submit" class="btn btn-primary">Check Live Status</button>
+                    <span class="field-hint">Sample ID to try: <strong>GIE-2026-0001</strong> / <strong>9876543210</strong></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="card hidden" id="trackResultCard" style="margin-top:20px;"></div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar-stack">
+          <div class="counselor-box">
+            <span class="badge badge-gold">Direct Admission Desk</span>
+            <h3 style="margin-top:10px;">Need Immediate Help?</h3>
+            <p>Speak directly with our admission counselor for fast course guidance, college options, and fee details.</p>
+            <div class="counselor-meta">
+              <div class="counselor-row">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                Mr. Karn
+              </div>
+              <div class="counselor-row">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+917364945526">+91-7364945526</a>
+              </div>
+              <div class="counselor-row">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <a href="mailto:admission@globalindiaeducation.com" style="font-size:13px;word-break:break-all;">admission@globalindiaeducation.com</a>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <a href="tel:+917364945526" class="btn btn-gold" style="width:100%;">Call Now</a>
+              <a href="https://wa.me/917364945526?text=Hello%20Mr.%20Karn%2C%20I%20need%20admission%20guidance%20from%20Global%20India%20Education." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">Chat on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:16.5px;margin-bottom:12px;">What You Get Free</h3>
+            <ul class="check-list">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                <span>1-on-1 free career &amp; course selection counseling</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                <span>Shortlist of top private colleges matching your budget</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                <span>Education loan &amp; financial support guidance</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                <span>100% placement assistance overview</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>
+                <span>Live online tracking with Reference ID</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <img src="assets/logo-full.jpg" alt="Global India Education — Study in India" style="width:155px;margin:0 auto 10px;" />
+            <p style="font-size:13px;color:var(--ink-light);">Your Career... Our Priority...</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="padding-top:0;">
+    <div class="footer-slogan-bar">Choose the Right Path... Build a Better Future...</div>
+    <div class="container footer-bottom">
+      <span>© 2026 Global India Education • Contact: Mr. Karn (+91-7364945526)</span>
+      <span><a href="index.html">Home</a> • <a href="admin.html">Counselor Portal</a></span>
+    </div>
+    <div class="tricolor-bar" aria-hidden="true"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/enquiry.js"></script>
+</body>
+</html>
+
