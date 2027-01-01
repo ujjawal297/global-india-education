@@ -91,7 +91,7 @@ def init_db() -> None:
                 source TEXT NOT NULL DEFAULT 'Enquiry Portal',
                 status TEXT NOT NULL DEFAULT 'New',
                 counselor_notes TEXT DEFAULT '',
-                assigned_to TEXT DEFAULT 'Mr. Karn',
+                assigned_to TEXT DEFAULT 'Admission Team',
                 follow_up_date TEXT DEFAULT '',
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
@@ -141,7 +141,7 @@ def init_db() -> None:
                     "Enquiry Portal",
                     "Counseling Scheduled",
                     "Called student. Free counseling session scheduled for CSE college options.",
-                    "Mr. Karn",
+                    "Admission Team",
                     (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d"),
                     now_iso(),
                     now_iso(),
@@ -167,7 +167,7 @@ def init_db() -> None:
                     "Home Quick Form",
                     "New",
                     "",
-                    "Mr. Karn",
+                    "Admission Team",
                     "",
                     now_iso(),
                     now_iso(),
@@ -193,7 +193,7 @@ def init_db() -> None:
                     "Enquiry Portal",
                     "Documents Pending",
                     "Shortlisted 3 colleges. Waiting for 12th marksheet and Aadhaar scan.",
-                    "Mr. Karn",
+                    "Admission Team",
                     (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
                     now_iso(),
                     now_iso(),
@@ -225,7 +225,7 @@ def init_db() -> None:
                     conn.execute(
                         """
                         INSERT INTO enquiry_timeline (enquiry_id, status, note, actor, created_at)
-                        VALUES (?, ?, ?, 'Mr. Karn', ?)
+                        VALUES (?, ?, ?, 'Admission Team', ?)
                         """,
                         (eid, s[18], s[19] or f"Status changed to {s[18]}.", s[23]),
                     )
@@ -278,7 +278,7 @@ def row_to_dict(row: sqlite3.Row, include_private: bool = True) -> dict:
         "message": row["message"] or "",
         "source": row["source"],
         "status": row["status"],
-        "assigned_to": row["assigned_to"] or "Mr. Karn",
+        "assigned_to": row["assigned_to"] or "Admission Team",
         "follow_up_date": row["follow_up_date"] or "",
         "created_at": row["created_at"],
         "updated_at": row["updated_at"],
@@ -479,7 +479,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
                         preferred_contact, preferred_time, message, source,
                         status, counselor_notes, assigned_to, follow_up_date,
                         created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', 'Mr. Karn', '', ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', 'Admission Team', '', ?, ?)
                     """,
                     (
                         ref_id, full_name, gender, phone, email, city, state,
@@ -571,7 +571,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
         ):
             token = secrets.token_urlsafe(32)
             SESSIONS[token] = {
-                "user": "Mr. Karn",
+                "user": "Admission Desk",
                 "username": ADMIN_USERNAME,
                 "expires": datetime.now() + timedelta(hours=12),
             }
@@ -579,7 +579,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
                 {
                     "ok": True,
                     "token": token,
-                    "user": "Mr. Karn",
+                    "user": "Admission Desk",
                     "role": "Admission Counselor",
                 }
             )
@@ -684,7 +684,7 @@ class GIEHandler(SimpleHTTPRequestHandler):
                 return self.send_json({"ok": False, "error": "Invalid status value"}, 400)
 
             counselor_notes = str(data.get("counselor_notes", existing["counselor_notes"] or "")).strip()[:2000]
-            assigned_to = str(data.get("assigned_to", existing["assigned_to"] or "Mr. Karn")).strip()[:80]
+            assigned_to = str(data.get("assigned_to", existing["assigned_to"] or "Admission Team")).strip()[:80]
             follow_up_date = str(data.get("follow_up_date", existing["follow_up_date"] or "")).strip()[:20]
             timeline_note = str(data.get("timeline_note", "")).strip()[:500]
             ts = now_iso()

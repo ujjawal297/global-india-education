@@ -33,7 +33,7 @@
     loginView.classList.add("hidden");
     dashboardView.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
-    document.getElementById("adminUserLabel").textContent = user || "Mr. Karn";
+    document.getElementById("adminUserLabel").textContent = user || "Admission Desk";
     loadEnquiries();
   }
 
@@ -160,7 +160,7 @@
       const res = await window.GIE_API.adminDetail(id);
       const r = res.enquiry;
       const timeline = res.timeline || [];
-      const waText = encodeURIComponent(`Hello ${r.full_name}, this is Mr. Karn from Global India Education regarding your enquiry ${r.ref_id} for ${r.course}.`);
+      const waText = encodeURIComponent(`Hello ${r.full_name}, this is from Global India Education regarding your enquiry ${r.ref_id} for ${r.course}.`);
 
       body.innerHTML = `
         <span class="ref-code">${esc(r.ref_id)}</span>

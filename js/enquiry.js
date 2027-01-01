@@ -273,7 +273,7 @@
           </div>
 
           <div class="detail-grid">
-            <div class="detail-item"><small>Assigned Counselor</small><strong>${esc(enq.assigned_to || "Mr. Karn")}</strong></div>
+            <div class="detail-item"><small>Assigned Counselor</small><strong>${esc(enq.assigned_to || "Admission Team")}</strong></div>
             <div class="detail-item"><small>Next Follow-Up Date</small><strong>${esc(enq.follow_up_date || "To be scheduled")}</strong></div>
             <div class="detail-item"><small>Preferred Contact</small><strong>${esc(enq.preferred_contact)} ${enq.preferred_time ? `(${esc(enq.preferred_time)})` : ""}</strong></div>
             <div class="detail-item"><small>Last Updated</small><strong>${esc(enq.updated_at)}</strong></div>

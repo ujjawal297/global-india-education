@@ -112,7 +112,7 @@
         const res = await window.GIE_API.submitEnquiry(payload);
         const refId = res.enquiry.ref_id;
         alertBox.className = "alert alert-success";
-        alertBox.innerHTML = `<div><strong>Enquiry received!</strong> Your Reference ID is <code>${esc(refId)}</code>. Mr. Karn's team will call you soon. <a href="enquiry.html?track=${encodeURIComponent(refId)}#track" style="text-decoration:underline;font-weight:700;">Track status</a></div>`;
+        alertBox.innerHTML = `<div><strong>Enquiry received!</strong> Your Reference ID is <code>${esc(refId)}</code>. Our counseling team will call you soon. <a href="enquiry.html?track=${encodeURIComponent(refId)}#track" style="text-decoration:underline;font-weight:700;">Track status</a></div>`;
         form.reset();
         toast(`Saved! Reference ID: ${refId}`);
       } catch (err) {
@@ -270,7 +270,7 @@
       </ul>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a href="enquiry.html?course=${encodeURIComponent(c.name)}&mode=${encodeURIComponent(mode)}" class="btn btn-gold">Enquire for This Course</a>
-        <a href="tel:+917364945526" class="btn btn-outline">Call Mr. Karn</a>
+        <a href="tel:+917364945526" class="btn btn-outline">Call Now</a>
       </div>
     `;
     modal.classList.add("open");

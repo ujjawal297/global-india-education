@@ -286,7 +286,7 @@ window.GIE_DATA = {
   faqs: [
     {
       q: "Is career counseling really free at Global India Education?",
-      a: "Yes. Our initial career and admission counseling session with Mr. Karn and our guidance team is 100% free. We help you compare suitable courses, eligibility, fees, and college options before you make any decision.",
+      a: "Yes. Our initial career and admission counseling session with our guidance team is 100% free. We help you compare suitable courses, eligibility, fees, and college options before you make any decision.",
     },
     {
       q: "Do you provide education loan assistance?",

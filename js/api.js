@@ -93,13 +93,13 @@
         source: "Enquiry Portal",
         status: "Counseling Scheduled",
         counselor_notes: "Free counseling session scheduled for CSE options.",
-        assigned_to: "Mr. Karn",
+        assigned_to: "Admission Team",
         follow_up_date: "",
         created_at: nowIso(),
         updated_at: nowIso(),
         timeline: [
           { status: "New", note: "Enquiry submitted by student.", actor: "Student Portal", created_at: nowIso() },
-          { status: "Counseling Scheduled", note: "Free counseling session scheduled for CSE options.", actor: "Mr. Karn", created_at: nowIso() },
+          { status: "Counseling Scheduled", note: "Free counseling session scheduled for CSE options.", actor: "Admission Team", created_at: nowIso() },
         ],
       },
     ];
@@ -118,7 +118,7 @@
   function setToken(token, user) {
     if (token) {
       sessionStorage.setItem(LS_TOKEN_KEY, token);
-      sessionStorage.setItem(LS_ADMIN_USER_KEY, user || "Mr. Karn");
+      sessionStorage.setItem(LS_ADMIN_USER_KEY, user || "Admission Desk");
     } else {
       sessionStorage.removeItem(LS_TOKEN_KEY);
       sessionStorage.removeItem(LS_ADMIN_USER_KEY);
@@ -127,7 +127,7 @@
   }
 
   function getAdminUser() {
-    return sessionStorage.getItem(LS_ADMIN_USER_KEY) || "Mr. Karn";
+    return sessionStorage.getItem(LS_ADMIN_USER_KEY) || "Admission Desk";
   }
 
   async function request(url, opts = {}) {
@@ -236,7 +236,7 @@
         source: payload.source || "Enquiry Portal",
         status: "New",
         counselor_notes: "",
-        assigned_to: "Mr. Karn",
+        assigned_to: "Admission Team",
         follow_up_date: "",
         created_at: ts,
         updated_at: ts,
@@ -290,8 +290,8 @@
         return res;
       }
       if (username.trim().toLowerCase() === "karn@globalindiaeducation.com" && password === "GIE@2026") {
-        setToken("local-demo-token", "Mr. Karn");
-        return { ok: true, token: "local-demo-token", user: "Mr. Karn", localFallback: true };
+        setToken("local-demo-token", "Admission Desk");
+        return { ok: true, token: "local-demo-token", user: "Admission Desk", localFallback: true };
       }
       throw new Error("Invalid email or password.");
     },
@@ -312,7 +312,7 @@
         return await request("/api/admin/me");
       }
       if (getToken() === "local-demo-token") {
-        return { ok: true, user: "Mr. Karn", role: "Admission Counselor (Local Demo)" };
+        return { ok: true, user: "Admission Desk", role: "Admission Counselor (Local Demo)" };
       }
       throw new Error("Unauthorized");
     },
@@ -363,7 +363,7 @@
       row.updated_at = nowIso();
       row.timeline = row.timeline || [];
       const note = (payload.timeline_note || "").trim() || (oldStatus !== row.status ? `Status updated from ${oldStatus} to ${row.status}.` : "Counselor notes updated.");
-      row.timeline.push({ status: row.status, note, actor: "Mr. Karn", created_at: row.updated_at });
+      row.timeline.push({ status: row.status, note, actor: "Admission Team", created_at: row.updated_at });
       saveLocal(items);
       return { ok: true, enquiry: row, timeline: row.timeline };
     },
