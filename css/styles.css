@@ -2908,3 +2908,78 @@ tbody tr:hover {
   .cities-grid { grid-template-columns: repeat(2, 1fr); }
   .streams-grid, .hubs-grid, .exams-grid, .updates-grid, .portal-stats-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   MEDICAL & NURSING COMPARISON TABLE + BADGES
+   ============================================================ */
+.compare-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 14px;
+}
+
+.compare-table thead th {
+  background: var(--navy-900);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  text-align: left;
+  padding: 16px 18px;
+}
+
+.compare-table thead th.featured-col {
+  background: linear-gradient(135deg, #0F2F6B, #C25B0A);
+}
+
+.compare-table tbody td {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  vertical-align: top;
+}
+
+.compare-table tbody tr:nth-child(even) td {
+  background: var(--surface-alt);
+}
+
+.compare-table tbody td:first-child {
+  font-weight: 700;
+  color: var(--navy-900);
+  width: 19%;
+}
+
+.medical-badge-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.med-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #D1FAE5;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.compare-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  justify-content: center;
+}

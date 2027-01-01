@@ -11,7 +11,7 @@
     updates = [],
   } = window.GIE_DATA;
   let activeTab = "regular";
-  let activeCategory = "All";
+  let activeCategory = "Healthcare & Science";
   let activeExamStream = "All";
 
   function esc(str) {
