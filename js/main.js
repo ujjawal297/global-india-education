@@ -11,7 +11,7 @@
     updates = [],
   } = window.GIE_DATA;
   let activeTab = "regular";
-  let activeCategory = "Healthcare & Science";
+  let activeCategory = "All";
   let activeExamStream = "All";
 
   function esc(str) {
@@ -415,7 +415,7 @@
           <article class="hub-card">
             <div class="hub-img-wrap">
               <img src="${esc(h.image)}" alt="${esc(h.title)}" loading="lazy" />
-              <span class="hub-chip">${esc(h.badge)}</span>
+              <span class="hub-chip ${h.tone === "med" ? "chip-med" : h.tone === "biz" ? "chip-biz" : "chip-eng"}">${esc(h.badge)}</span>
             </div>
             <div class="hub-body">
               <span class="hub-city">📍 ${esc(h.city)}</span>
@@ -558,6 +558,33 @@
     });
   }
 
+  // Easy-navigation track jump links + Back-to-top button
+  function setupEasyNav() {
+    document.querySelectorAll("[data-jump-cat]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        activeTab = btn.dataset.jumpTab || "regular";
+        activeCategory = btn.dataset.jumpCat || "All";
+        document.querySelectorAll("[data-course-tab]").forEach((b) => {
+          const match = b.dataset.courseTab === activeTab;
+          b.classList.toggle("active", match);
+          b.setAttribute("aria-selected", String(match));
+        });
+        renderCategoryPills();
+        renderCourses();
+        document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const topBtn = document.getElementById("backToTopBtn");
+    if (topBtn) {
+      window.addEventListener("scroll", () => {
+        topBtn.classList.toggle("show", window.scrollY > 480);
+      }, { passive: true });
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+  }
+
   // Initialize
   renderCities();
   renderStreams();
@@ -565,6 +592,7 @@
   renderExams();
   renderUpdates();
   setupHeroSearch();
+  setupEasyNav();
   populateQuickCourses();
   setupQuickForm();
   renderCategoryPills();
