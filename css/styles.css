@@ -3160,3 +3160,153 @@ tbody tr:hover {
   .dual-tracks-grid { grid-template-columns: 1fr; }
   .quick-jump-bar { top: 62px; }
 }
+
+/* Dual Track Spotlight — Polished Equal-Height Cards */
+.dual-tracks-section {
+  padding: 34px 0 28px;
+}
+
+.dual-tracks-section-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.dual-tracks-section-head h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.dual-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.track-card {
+  border-radius: 20px;
+  padding: 28px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 38px -14px rgba(10, 34, 78, 0.35);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.track-card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.track-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.track-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.track-card h3 {
+  color: #FFFFFF;
+  font-size: clamp(1.25rem, 1.8vw, 1.48rem);
+  font-weight: 800;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.track-card p {
+  margin: 0;
+  color: rgba(241, 245, 249, 0.92);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.track-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.track-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.track-tag:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.track-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.track-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.track-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+@media (max-width: 1040px) {
+  .track-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .dual-tracks-grid {
+    grid-template-columns: 1fr;
+  }
+  .track-card {
+    padding: 22px;
+  }
+}

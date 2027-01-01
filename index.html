@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20270102" />
 </head>
 <body>
   <div class="tricolor-bar" aria-hidden="true"></div>
@@ -169,11 +169,21 @@
     </section>
 
     <!-- Dual Track Spotlight: 1-Click Navigation -->
-    <section class="section" style="padding:26px 0 18px;">
+    <section class="section dual-tracks-section">
       <div class="container">
+        <div class="dual-tracks-section-head">
+          <span class="eyebrow">Choose Your Career Track</span>
+          <h2>Quick Access to Top Streams</h2>
+        </div>
+
         <div class="dual-tracks-grid">
           <article class="track-card track-med">
-            <span class="track-eyebrow">TRACK 1 • HEALTHCARE &amp; NURSING</span>
+            <div class="track-top">
+              <div class="track-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <span class="track-eyebrow">TRACK 1 • HEALTHCARE &amp; NURSING</span>
+            </div>
             <h3>ANM, GNM, Nursing, Pharmacy &amp; Medical</h3>
             <p>INC &amp; PCI recognized colleges with attached teaching hospitals, safe hostels, and loan assistance.</p>
             <div class="track-links">
@@ -188,12 +198,17 @@
             </div>
             <div class="track-actions">
               <a href="#courses" data-jump-tab="regular" data-jump-cat="Healthcare &amp; Science" class="btn btn-gold btn-sm">View 10 Medical Courses →</a>
-              <a href="#nursing-compare" class="btn btn-ghost-light btn-sm">ANM vs GNM Table</a>
+              <a href="#nursing-compare" class="btn track-btn-outline btn-sm">ANM vs GNM Table</a>
             </div>
           </article>
 
           <article class="track-card track-eng">
-            <span class="track-eyebrow">TRACK 2 • ENGINEERING, TECH &amp; BUSINESS</span>
+            <div class="track-top">
+              <div class="track-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              </div>
+              <span class="track-eyebrow">TRACK 2 • ENGINEERING, TECH &amp; BUSINESS</span>
+            </div>
             <h3>B.Tech, Engineering, MBA, IT, Law &amp; Online</h3>
             <p>AICTE, NAAC A &amp; NIRF colleges across India for career-ready degrees, diplomas, and flexible online programs.</p>
             <div class="track-links">
@@ -208,7 +223,7 @@
             </div>
             <div class="track-actions">
               <a href="#courses" data-jump-tab="regular" data-jump-cat="Engineering" class="btn btn-gold btn-sm">View Engineering →</a>
-              <a href="#courses" data-jump-tab="online" data-jump-cat="All" class="btn btn-ghost-light btn-sm">Online Degrees (8)</a>
+              <a href="#courses" data-jump-tab="online" data-jump-cat="All" class="btn track-btn-outline btn-sm">Online Degrees (8)</a>
             </div>
           </article>
         </div>
@@ -888,8 +903,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js?v=20270101"></script>
+  <script src="js/api.js?v=20270101"></script>
+  <script src="js/main.js?v=20270101"></script>
 </body>
 </html>
