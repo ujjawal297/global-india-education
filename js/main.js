@@ -1,8 +1,18 @@
 /* Global India Education — Home Page Interactivity */
 (function () {
-  const { regularCourses, onlineCourses, faqs } = window.GIE_DATA;
+  const {
+    regularCourses = [],
+    onlineCourses = [],
+    faqs = [],
+    cities = [],
+    streams = [],
+    featuredHubs = [],
+    exams = [],
+    updates = [],
+  } = window.GIE_DATA;
   let activeTab = "regular";
   let activeCategory = "All";
+  let activeExamStream = "All";
 
   function esc(str) {
     return String(str ?? "")
@@ -346,7 +356,215 @@
 
   document.getElementById("courseSearch")?.addEventListener("input", renderCourses);
 
+  // Admissionshala-style dynamic sections
+  function renderCities() {
+    const grid = document.getElementById("citiesGrid");
+    if (!grid) return;
+    grid.innerHTML = cities
+      .map(
+        (c) => `
+          <a class="city-card" href="enquiry.html?city=${encodeURIComponent(c.name)}">
+            <div class="city-badge">${esc(c.icon)}</div>
+            <h3>${esc(c.name)}</h3>
+            <span>${esc(c.count)}</span>
+          </a>
+        `
+      )
+      .join("");
+  }
+
+  function renderStreams() {
+    const grid = document.getElementById("streamsGrid");
+    if (!grid) return;
+    grid.innerHTML = streams
+      .map(
+        (s) => `
+          <button type="button" class="stream-card" data-stream-tab="${esc(s.tab)}" data-stream-cat="${esc(s.cat)}">
+            <div class="stream-ico">${esc(s.label.slice(0, 3).toUpperCase())}</div>
+            <div>
+              <h3>${esc(s.label)}</h3>
+              <span>${esc(s.count)}</span>
+            </div>
+          </button>
+        `
+      )
+      .join("");
+
+    grid.querySelectorAll(".stream-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        activeTab = card.dataset.streamTab;
+        activeCategory = card.dataset.streamCat;
+        document.querySelectorAll("[data-course-tab]").forEach((b) => {
+          const isMatch = b.dataset.courseTab === activeTab;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", String(isMatch));
+        });
+        renderCategoryPills();
+        renderCourses();
+        document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  function renderHubs() {
+    const grid = document.getElementById("hubsGrid");
+    if (!grid) return;
+    grid.innerHTML = featuredHubs
+      .map(
+        (h) => `
+          <article class="hub-card">
+            <div class="hub-img-wrap">
+              <img src="${esc(h.image)}" alt="${esc(h.title)}" loading="lazy" />
+              <span class="hub-chip">${esc(h.badge)}</span>
+            </div>
+            <div class="hub-body">
+              <span class="hub-city">📍 ${esc(h.city)}</span>
+              <h3>${esc(h.title)}</h3>
+              <p>${esc(h.desc)}</p>
+              <div class="hub-foot">
+                <a href="enquiry.html?course=${encodeURIComponent(h.course)}&city=${encodeURIComponent(h.city)}" class="btn btn-primary btn-sm">Enquire Now</a>
+                <a href="enquiry.html?course=${encodeURIComponent(h.course)}" style="font-size:13px;font-weight:700;color:var(--blue-700);">More Details →</a>
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function renderExams() {
+    const filters = document.getElementById("examFilters");
+    const grid = document.getElementById("examsGrid");
+    if (!grid || !filters) return;
+    const examStreams = ["All", ...Array.from(new Set(exams.map((e) => e.stream)))];
+    filters.innerHTML = examStreams
+      .map(
+        (s) =>
+          `<button type="button" class="pill ${s === activeExamStream ? "active" : ""}" data-exam-stream="${esc(s)}">${esc(s)}</button>`
+      )
+      .join("");
+    filters.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeExamStream = btn.dataset.examStream;
+        renderExams();
+      });
+    });
+
+    const list = activeExamStream === "All" ? exams : exams.filter((e) => e.stream === activeExamStream);
+    grid.innerHTML = list
+      .map(
+        (e) => `
+          <article class="exam-card">
+            <div class="exam-head">
+              <h3>${esc(e.name)}</h3>
+              <span class="badge badge-navy">${esc(e.stream)}</span>
+            </div>
+            <div class="exam-meta">
+              <span>🗓 ${esc(e.cycle)}</span>
+              <span>• ${esc(e.mode)}</span>
+            </div>
+            <p>${esc(e.desc)}</p>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function renderUpdates() {
+    const grid = document.getElementById("updatesGrid");
+    if (!grid) return;
+    grid.innerHTML = updates
+      .map(
+        (u) => `
+          <article class="update-card">
+            <div class="update-meta">
+              <span class="badge badge-gold">${esc(u.tag)}</span>
+              <span>${esc(u.date)}</span>
+            </div>
+            <h3>${esc(u.title)}</h3>
+            <p>${esc(u.desc)}</p>
+            <a class="update-link" href="${esc(u.link)}">Read &amp; Enquire →</a>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  function setupHeroSearch() {
+    const input = document.getElementById("heroSearchInput");
+    const btn = document.getElementById("heroSearchBtn");
+    const results = document.getElementById("heroSearchResults");
+    if (!input || !results) return;
+
+    const index = [
+      ...regularCourses.map((c) => ({ title: c.name, sub: `${c.category} • ${c.duration}`, badge: "Course", href: `enquiry.html?course=${encodeURIComponent(c.name)}` })),
+      ...onlineCourses.map((c) => ({ title: c.name, sub: `${c.category} • Online`, badge: "Online", href: `enquiry.html?course=${encodeURIComponent(c.name)}&mode=Online%20Degree` })),
+      ...cities.map((c) => ({ title: `${c.name} Colleges`, sub: c.count, badge: "City", href: `enquiry.html?city=${encodeURIComponent(c.name)}` })),
+      ...exams.map((e) => ({ title: e.name, sub: `${e.stream} • ${e.cycle}`, badge: "Exam", href: "#top-exams" })),
+      ...featuredHubs.map((h) => ({ title: h.title, sub: `${h.city} • ${h.badge}`, badge: "Hub", href: `enquiry.html?course=${encodeURIComponent(h.course)}&city=${encodeURIComponent(h.city)}` })),
+    ];
+
+    function runSearch(qRaw) {
+      const q = (qRaw || "").trim().toLowerCase();
+      if (!q) {
+        results.classList.add("hidden");
+        return;
+      }
+      const matches = index.filter((item) =>
+        `${item.title} ${item.sub} ${item.badge}`.toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        results.innerHTML = `<div class="hs-item"><div><strong>No exact match found</strong><small>Submit an enquiry and our counselors will shortlist options for you.</small></div><a href="enquiry.html" class="hs-badge">Enquire</a></div>`;
+      } else {
+        results.innerHTML = matches
+          .map(
+            (m) => `
+              <a class="hs-item" href="${esc(m.href)}">
+                <div><strong>${esc(m.title)}</strong><small>${esc(m.sub)}</small></div>
+                <span class="hs-badge">${esc(m.badge)}</span>
+              </a>
+            `
+          )
+          .join("");
+      }
+      results.classList.remove("hidden");
+    }
+
+    input.addEventListener("input", () => runSearch(input.value));
+    btn?.addEventListener("click", () => {
+      if (!input.value.trim()) {
+        document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        runSearch(input.value);
+      }
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") results.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".trending-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.dataset.quickSearch || "";
+        runSearch(input.value);
+        input.focus();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".hero-search-wrap")) {
+        results.classList.add("hidden");
+      }
+    });
+  }
+
   // Initialize
+  renderCities();
+  renderStreams();
+  renderHubs();
+  renderExams();
+  renderUpdates();
+  setupHeroSearch();
   populateQuickCourses();
   setupQuickForm();
   renderCategoryPills();

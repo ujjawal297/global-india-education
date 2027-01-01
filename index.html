@@ -48,10 +48,11 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html" class="active">Home</a>
-        <a href="about.html">About Us</a>
+        <a href="#featured-hubs">Colleges</a>
         <a href="#courses">Courses</a>
-        <a href="#online-courses">Online Degrees</a>
-        <a href="#contact">Contact</a>
+        <a href="#top-exams">Exams</a>
+        <a href="#updates">Updates</a>
+        <a href="about.html">About Us</a>
       </nav>
 
       <div class="nav-actions">
@@ -66,52 +67,162 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow eyebrow-dark">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>
-            Your Career... Our Priority...
-          </span>
-          <h1>Direct Admission in <span class="accent">Top Private Colleges</span> Across India</h1>
-          <p class="hero-lead">
-            From Engineering, Management, IT, Pharmacy &amp; Law to Nursing, Aviation, Hotel Management, and flexible Online Degrees — get honest, personalized career counseling and end-to-end admission support.
-          </p>
+    <!-- Admissionshala-Inspired Centered Search Hero -->
+    <section class="portal-hero">
+      <div class="container portal-hero-inner">
+        <span class="portal-hero-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>
+          India's Trusted Admission Guidance Portal • 2026–27
+        </span>
+        <h1>Find Your Dream <span class="accent">College &amp; Course</span></h1>
+        <p class="portal-hero-sub">
+          Discover top <strong>NAAC A</strong>, <strong>AICTE</strong> &amp; <strong>NIRF</strong> recognized colleges, 21+ regular &amp; online courses, entrance exams, and free admission guidance across India.
+        </p>
 
-          <div class="hero-cta">
-            <a href="enquiry.html" class="btn btn-gold btn-lg">
-              Start Free Enquiry
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="tel:+917364945526" class="btn btn-ghost-light btn-lg">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Call Now
-            </a>
+        <div class="hero-search-wrap">
+          <div class="hero-search-bar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="heroSearchInput" placeholder="Search colleges, courses (B.Tech, MBA, Nursing), exams, or cities..." aria-label="Search colleges, courses, exams, or cities" autocomplete="off" />
+            <button type="button" id="heroSearchBtn" class="btn btn-gold btn-lg" style="padding:11px 22px;border-radius:10px;">Search</button>
           </div>
+          <div id="heroSearchResults" class="hero-search-results hidden"></div>
+        </div>
 
-          <div class="hero-highlights">
-            <div class="hero-check">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              100% Placement Assistance
+        <div class="trending-chips">
+          <button type="button" class="trending-chip" data-quick-search="B.Tech">B.Tech CSE</button>
+          <button type="button" class="trending-chip" data-quick-search="MBA">MBA / PGDM</button>
+          <button type="button" class="trending-chip" data-quick-search="Online">Online MBA</button>
+          <button type="button" class="trending-chip" data-quick-search="BCA">BCA / MCA</button>
+          <button type="button" class="trending-chip" data-quick-search="Nursing">Nursing</button>
+          <button type="button" class="trending-chip" data-quick-search="Pharmacy">B.Pharm</button>
+          <button type="button" class="trending-chip" data-quick-search="Delhi">Delhi NCR</button>
+          <button type="button" class="trending-chip" data-quick-search="Bengaluru">Bengaluru</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Quick Stats Cards -->
+    <section class="portal-stats-wrap" aria-label="Platform highlights">
+      <div class="container portal-stats-grid">
+        <div class="pstat-card">
+          <div class="pstat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+          </div>
+          <div>
+            <strong>500+</strong>
+            <span>Partner Colleges</span>
+          </div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <strong>21+</strong>
+            <span>Regular &amp; Online Courses</span>
+          </div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Placement Assistance</span>
+          </div>
+        </div>
+        <div class="pstat-card">
+          <div class="pstat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <strong>Loan Help</strong>
+            <span>Free Counseling &amp; Guidance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Cities -->
+    <section class="section" id="top-cities" style="padding-top:40px;padding-bottom:44px;">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Study Destinations</span>
+            <h2>Top Cities</h2>
+            <p>Explore direct admission guidance across India's most preferred education hubs.</p>
+          </div>
+          <a href="enquiry.html" class="btn btn-outline btn-sm">Enquire for Any City →</a>
+        </div>
+        <div class="cities-grid" id="citiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Explore Your Future (Streams / Categories) -->
+    <section class="section section-alt" id="explore-streams" style="padding:52px 0;">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Browse By Stream</span>
+            <h2>Explore Your Future</h2>
+            <p>Pick your preferred field to browse recognized courses, eligibility, and direct admission options.</p>
+          </div>
+          <a href="#courses" class="btn btn-outline btn-sm">View All Courses →</a>
+        </div>
+        <div class="streams-grid" id="streamsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Colleges / Partner Hubs -->
+    <section class="section" id="featured-hubs" style="padding:58px 0;">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Top Institutions</span>
+            <h2>Featured College Hubs</h2>
+            <p>NAAC A, AICTE &amp; NIRF recognized private college destinations across major streams.</p>
+          </div>
+          <a href="enquiry.html" class="btn btn-outline btn-sm">Get Shortlist →</a>
+        </div>
+        <div class="hubs-grid" id="hubsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Free Counseling Form Section -->
+    <section class="section section-alt" id="quick-enquiry" style="padding:58px 0;">
+      <div class="container hero-grid" style="align-items:center;">
+        <div>
+          <span class="eyebrow">Free 1-on-1 Counseling</span>
+          <h2 style="font-size:clamp(1.8rem, 3vw, 2.4rem);font-weight:800;margin-top:12px;">Not Sure Which College or Course Fits Best?</h2>
+          <p style="color:var(--ink-muted);margin-top:12px;font-size:15.5px;">
+            Submit a quick callback request and our admission counseling team will help you compare NAAC A, AICTE &amp; NIRF institutions, fees, placement tracks, and education loan options — 100% free.
+          </p>
+          <div class="hero-highlights" style="border-top:1px solid var(--border);margin-top:22px;padding-top:18px;">
+            <div class="hero-check" style="color:var(--navy-900);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              Instant Reference ID
             </div>
-            <div class="hero-check">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              Loan Facility Available
+            <div class="hero-check" style="color:var(--navy-900);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              Education Loan Support
             </div>
-            <div class="hero-check">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              Free Expert Counseling
+            <div class="hero-check" style="color:var(--navy-900);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              Male &amp; Female Students
             </div>
-            <div class="hero-check">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              Regular &amp; Online Programs
+            <div class="hero-check" style="color:var(--navy-900);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              Regular &amp; Online Degrees
             </div>
+          </div>
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="tel:+917364945526" class="btn btn-gold btn-lg">Call Now</a>
+            <a href="enquiry.html" class="btn btn-outline btn-lg">Full Enquiry Portal</a>
           </div>
         </div>
 
         <!-- Quick Free Counseling Form Card -->
-        <div class="hero-card" id="quick-enquiry">
+        <div class="hero-card">
           <div class="hero-card-header">
             <img src="assets/logo-crest.jpg" alt="Global India Education crest" class="hero-card-logo" />
             <div>
@@ -192,45 +303,18 @@
       </div>
     </section>
 
-    <!-- Trust Metrics Strip -->
-    <section class="trust-strip" aria-label="Key highlights">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
+    <!-- Top Entrance Exams -->
+    <section class="section" id="top-exams" style="padding:58px 0;">
+      <div class="container">
+        <div class="section-head-row">
           <div>
-            <strong>13+ Regular Programs</strong>
-            <span>Engineering, Mgmt, Law, Medical &amp; more</span>
+            <span class="eyebrow">Exam Tracker</span>
+            <h2>Top Entrance Exams</h2>
+            <p>Key national and state-level exams accepted by top colleges across India.</p>
           </div>
+          <div class="filter-pills" id="examFilters" style="margin:0;"></div>
         </div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <div>
-            <strong>8 Online Degree Tracks</strong>
-            <span>Study flexibly from anywhere in India</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          </div>
-          <div>
-            <strong>100% Placement Assist</strong>
-            <span>Career readiness &amp; campus guidance</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div>
-            <strong>Financial Loan Support</strong>
-            <span>Higher education loan guidance available</span>
-          </div>
-        </div>
+        <div class="exams-grid" id="examsGrid"></div>
       </div>
     </section>
 
@@ -513,6 +597,33 @@
               <a href="https://www.google.com/maps/search/?api=1&query=Pradhan+Nagar+Baghajatin+Colony+Siliguri+West+Bengal+734003" target="_blank" rel="noopener" style="color:var(--blue-700);font-size:13.5px;">Open in Google Maps →</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News & Admission Updates -->
+    <section class="section section-alt" id="updates" style="padding:58px 0;">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Guides &amp; Alerts</span>
+            <h2>Latest News &amp; Updates</h2>
+            <p>Stay updated with admission tips, exam checklists, loan guides, and degree comparisons.</p>
+          </div>
+          <a href="enquiry.html" class="btn btn-outline btn-sm">Ask a Counselor →</a>
+        </div>
+        <div class="updates-grid" id="updatesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Ready to Start Your Journey Banner -->
+    <section class="cta-journey">
+      <div class="container">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join students across India who trust <strong>Global India Education</strong> for honest college shortlisting, free counseling, and direct admission support.</p>
+        <div class="cta-journey-actions">
+          <a href="#top-cities" class="btn btn-gold btn-lg">Explore Colleges →</a>
+          <a href="enquiry.html" class="btn btn-ghost-light btn-lg">Contact / Enquiry Portal →</a>
         </div>
       </div>
     </section>
