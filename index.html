@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20270102c" />
+  <link rel="stylesheet" href="css/styles.css?v=20270102d" />
 </head>
 <body>
   <div class="tricolor-bar" aria-hidden="true"></div>
@@ -56,7 +56,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="openBrochureBtn">View Flyer</button>
+        <button type="button" class="btn btn-outline btn-sm" id="navLoginBtn">Login Portal</button>
         <a href="enquiry.html" class="btn btn-gold btn-sm">Enquiry Portal</a>
       </div>
 
@@ -124,84 +124,146 @@
           </div>
         </div>
 
-        <!-- Free Counseling Callback Form Card (Right Column in Hero) -->
+        <!-- Starting Portal Card: Free Counseling + Student Track + Counselor Login -->
         <div class="hero-card portal-hero-card">
           <div class="hero-card-header">
-            <img src="assets/logo-crest.jpg?v=20270102c" alt="Global India Education logo" class="hero-card-logo" />
+            <img src="assets/logo-crest.jpg?v=20270102d" alt="Global India Education logo" class="hero-card-logo" />
             <div>
-              <h3>Free Counseling Callback</h3>
-              <p>Get a Reference ID instantly &amp; expert guidance from our counseling team.</p>
+              <h3 id="heroCardTitle">Free Counseling Callback</h3>
+              <p id="heroCardSub">Get a Reference ID instantly &amp; expert guidance from our counseling team.</p>
             </div>
           </div>
 
-          <div id="quickAlert" class="hidden"></div>
+          <div class="portal-tabs" role="tablist" aria-label="Portal options">
+            <button type="button" class="portal-tab active" data-portal-tab="callback" role="tab" aria-selected="true">Counseling</button>
+            <button type="button" class="portal-tab" data-portal-tab="student" role="tab" aria-selected="false">Student Login</button>
+            <button type="button" class="portal-tab" data-portal-tab="login" role="tab" aria-selected="false">Counselor Login</button>
+          </div>
 
-          <form id="quickEnquiryForm" novalidate>
-            <div class="form-grid">
-              <div class="field col-span-2">
-                <label for="q_name">Full Name <span class="req">*</span></label>
-                <input class="input" id="q_name" name="full_name" type="text" placeholder="e.g. Rahul Kumar" required />
-              </div>
+          <!-- Tab 1: Free Counseling Callback -->
+          <div class="portal-tab-pane active" id="portal-pane-callback">
+            <div id="quickAlert" class="hidden"></div>
 
-              <div class="field col-span-2">
-                <label>Gender (Free Counselling) <span class="req">*</span></label>
-                <div class="gender-pills">
-                  <div class="gender-option">
-                    <input type="radio" id="q_male" name="q_gender" value="Male" required />
-                    <label for="q_male">Male</label>
-                  </div>
-                  <div class="gender-option">
-                    <input type="radio" id="q_female" name="q_gender" value="Female" />
-                    <label for="q_female">Female</label>
+            <form id="quickEnquiryForm" novalidate>
+              <div class="form-grid">
+                <div class="field col-span-2">
+                  <label for="q_name">Full Name <span class="req">*</span></label>
+                  <input class="input" id="q_name" name="full_name" type="text" placeholder="e.g. Rahul Kumar" required />
+                </div>
+
+                <div class="field col-span-2">
+                  <label>Gender (Free Counselling) <span class="req">*</span></label>
+                  <div class="gender-pills">
+                    <div class="gender-option">
+                      <input type="radio" id="q_male" name="q_gender" value="Male" required />
+                      <label for="q_male">Male</label>
+                    </div>
+                    <div class="gender-option">
+                      <input type="radio" id="q_female" name="q_gender" value="Female" />
+                      <label for="q_female">Female</label>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="field">
-                <label for="q_phone">Mobile Number <span class="req">*</span></label>
-                <input class="input" id="q_phone" name="phone" type="tel" placeholder="10-digit number" required />
-              </div>
+                <div class="field">
+                  <label for="q_phone">Mobile Number <span class="req">*</span></label>
+                  <input class="input" id="q_phone" name="phone" type="tel" placeholder="10-digit number" required />
+                </div>
 
-              <div class="field">
-                <label for="q_city">City / State</label>
-                <input class="input" id="q_city" name="city" type="text" placeholder="e.g. Patna, Bihar" />
-              </div>
+                <div class="field">
+                  <label for="q_city">City / State</label>
+                  <input class="input" id="q_city" name="city" type="text" placeholder="e.g. AP / Assam / Delhi" />
+                </div>
 
-              <div class="field col-span-2">
-                <label for="q_course">Course of Interest <span class="req">*</span></label>
-                <select class="select" id="q_course" name="course" required>
-                  <option value="">— Select a course —</option>
-                </select>
-              </div>
+                <div class="field col-span-2">
+                  <label for="q_course">Course of Interest <span class="req">*</span></label>
+                  <select class="select" id="q_course" name="course" required>
+                    <option value="">— Select a course —</option>
+                  </select>
+                </div>
 
-              <div class="field">
-                <label for="q_mode">Study Mode</label>
-                <select class="select" id="q_mode" name="study_mode">
-                  <option value="Regular / On-Campus">Regular / On-Campus</option>
-                  <option value="Online Degree">Online Degree</option>
-                  <option value="Not Sure Yet">Not Sure Yet</option>
-                </select>
-              </div>
+                <div class="field">
+                  <label for="q_mode">Study Mode</label>
+                  <select class="select" id="q_mode" name="study_mode">
+                    <option value="Regular / On-Campus">Regular / On-Campus</option>
+                    <option value="Online Degree">Online Degree</option>
+                    <option value="Not Sure Yet">Not Sure Yet</option>
+                  </select>
+                </div>
 
-              <div class="field" style="justify-content: flex-end;">
-                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-alt);">
-                  <input type="checkbox" id="q_loan" name="loan_required" style="accent-color:var(--navy-900);width:16px;height:16px;" />
-                  <span style="font-size:13px;font-weight:600;">Need Loan Info?</span>
-                </label>
-              </div>
+                <div class="field" style="justify-content: flex-end;">
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-alt);">
+                    <input type="checkbox" id="q_loan" name="loan_required" style="accent-color:var(--navy-900);width:16px;height:16px;" />
+                    <span style="font-size:13px;font-weight:600;">Need Loan Info?</span>
+                  </label>
+                </div>
 
-              <div class="col-span-2" style="margin-top:4px;">
-                <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">
-                  Request Free Counseling
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </button>
+                <div class="col-span-2" style="margin-top:4px;">
+                  <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">
+                    Request Free Counseling
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
               </div>
-            </div>
-          </form>
+            </form>
 
-          <p style="text-align:center;font-size:12.5px;color:var(--ink-light);margin-top:12px;">
-            Need to share academic details? <a href="enquiry.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Open Full Enquiry Portal</a>
-          </p>
+            <p style="text-align:center;font-size:12.5px;color:var(--ink-light);margin-top:12px;">
+              Need to share academic details? <a href="enquiry.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Open Full Enquiry Portal</a>
+            </p>
+          </div>
+
+          <!-- Tab 2: Student Status Login / Track -->
+          <div class="portal-tab-pane" id="portal-pane-student">
+            <div id="heroStudentAlert" class="hidden"></div>
+            <form id="heroStudentForm" novalidate>
+              <div class="form-grid">
+                <div class="field col-span-2">
+                  <label for="hs_ref">Reference ID <span class="req">*</span></label>
+                  <input class="input" id="hs_ref" type="text" placeholder="e.g. GIE-2026-0001" required />
+                </div>
+                <div class="field col-span-2">
+                  <label for="hs_contact">Registered Mobile or Email <span class="req">*</span></label>
+                  <input class="input" id="hs_contact" type="text" placeholder="10-digit phone or email" required />
+                </div>
+                <div class="col-span-2" style="margin-top:4px;">
+                  <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">
+                    Track My Application
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="heroStudentResult" class="hidden" style="margin-top:12px;"></div>
+            <p style="text-align:center;font-size:12.5px;color:var(--ink-light);margin-top:12px;">
+              New student? <a href="enquiry.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Submit Full Enquiry</a>
+            </p>
+          </div>
+
+          <!-- Tab 3: Counselor / Admin Login -->
+          <div class="portal-tab-pane" id="portal-pane-login">
+            <div id="heroLoginAlert" class="hidden"></div>
+            <form id="heroLoginForm" novalidate>
+              <div class="form-grid">
+                <div class="field col-span-2">
+                  <label for="hl_email">Counselor Email <span class="req">*</span></label>
+                  <input class="input" id="hl_email" type="email" placeholder="Enter your email" autocomplete="username" required />
+                </div>
+                <div class="field col-span-2">
+                  <label for="hl_password">Password <span class="req">*</span></label>
+                  <input class="input" id="hl_password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                </div>
+                <div class="col-span-2" style="margin-top:4px;">
+                  <button type="submit" class="btn btn-gold" style="width:100%;padding:13px;">
+                    Sign In to Dashboard
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <p style="text-align:center;font-size:12.5px;color:var(--ink-light);margin-top:12px;">
+              Or open the <a href="admin.html" style="color:var(--blue-700);font-weight:700;text-decoration:underline;">Dedicated Admin Portal →</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -897,8 +959,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20270102b"></script>
-  <script src="js/api.js?v=20270102b"></script>
-  <script src="js/main.js?v=20270102b"></script>
+  <script src="js/data.js?v=20270102d"></script>
+  <script src="js/api.js?v=20270102d"></script>
+  <script src="js/main.js?v=20270102d"></script>
 </body>
 </html>

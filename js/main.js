@@ -585,6 +585,90 @@
     }
   }
 
+  // Hero Portal Tabs: Free Counseling | Student Login | Counselor Login
+  function setupHeroPortalTabs() {
+    const tabs = document.querySelectorAll("[data-portal-tab]");
+    if (!tabs.length) return;
+    const titleEl = document.getElementById("heroCardTitle");
+    const subEl = document.getElementById("heroCardSub");
+    const meta = {
+      callback: ["Free Counseling Callback", "Get a Reference ID instantly & expert guidance from our counseling team."],
+      student: ["Student Status Portal", "Enter your Reference ID and mobile/email to view your enquiry status."],
+      login: ["Counselor Login Portal", "Sign in to manage student enquiries, updates, and follow-ups."],
+    };
+
+    function activate(key) {
+      tabs.forEach((t) => {
+        const active = t.dataset.portalTab === key;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll(".portal-tab-pane").forEach((p) => {
+        p.classList.toggle("active", p.id === `portal-pane-${key}`);
+      });
+      if (meta[key] && titleEl && subEl) {
+        titleEl.textContent = meta[key][0];
+        subEl.textContent = meta[key][1];
+      }
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.portalTab)));
+    document.getElementById("navLoginBtn")?.addEventListener("click", () => {
+      activate("login");
+      document.getElementById("quick-enquiry")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("hl_email")?.focus(), 250);
+    });
+
+    // Student status lookup
+    const stForm = document.getElementById("heroStudentForm");
+    const stAlert = document.getElementById("heroStudentAlert");
+    const stResult = document.getElementById("heroStudentResult");
+    stForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      stAlert.className = "hidden";
+      stResult.className = "hidden";
+      const refId = document.getElementById("hs_ref").value.trim();
+      const contact = document.getElementById("hs_contact").value.trim();
+      if (!refId || !contact) {
+        stAlert.className = "alert alert-error";
+        stAlert.textContent = "Please enter your Reference ID and mobile or email.";
+        return;
+      }
+      try {
+        const res = await window.GIE_API.trackEnquiry(refId, contact);
+        const enq = res.enquiry;
+        stResult.className = "alert alert-success";
+        stResult.innerHTML = `<div><strong>${esc(enq.ref_id)} — ${esc(enq.status)}</strong><br/>${esc(enq.full_name)} • ${esc(enq.course)}<br/><a href="enquiry.html?track=${encodeURIComponent(enq.ref_id)}#track" style="text-decoration:underline;font-weight:700;">View full timeline →</a></div>`;
+      } catch (err) {
+        stAlert.className = "alert alert-error";
+        stAlert.textContent = err.message || "Could not find this enquiry.";
+      }
+    });
+
+    // Counselor login
+    const lgForm = document.getElementById("heroLoginForm");
+    const lgAlert = document.getElementById("heroLoginAlert");
+    lgForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      lgAlert.className = "hidden";
+      const email = document.getElementById("hl_email").value.trim();
+      const pass = document.getElementById("hl_password").value;
+      const btn = lgForm.querySelector('button[type="submit"]');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await window.GIE_API.adminLogin(email, pass);
+        window.location.href = "admin.html";
+      } catch (err) {
+        lgAlert.className = "alert alert-error";
+        lgAlert.textContent = err.message || "Invalid email or password.";
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    });
+  }
+
   // Initialize
   renderCities();
   renderStreams();
@@ -593,6 +677,7 @@
   renderUpdates();
   setupHeroSearch();
   setupEasyNav();
+  setupHeroPortalTabs();
   populateQuickCourses();
   setupQuickForm();
   renderCategoryPills();
