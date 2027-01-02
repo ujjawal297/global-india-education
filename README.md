@@ -30,7 +30,8 @@ Open in your browser:
 - Real **SQLite database** (`data/enquiries.db`) with automatic offline `localStorage` fallback if opened directly as `file://`
 
 ## Brand Contact Details
-- **Offices / Regional Desks:** Delhi (Dwarka), Andhra Pradesh (AP), and Assam
+- **Head Office:** Delhi (Dwarka)
+- **Branch Office:** Siliguri, West Bengal – 734003
 - **Phone / WhatsApp:** +91-7364945526
 - **Email:** admission@globalindiaeducation.com
 
