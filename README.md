@@ -21,7 +21,7 @@ Open in your browser:
 *(Override securely in production with `GIE_ADMIN_USER` and `GIE_ADMIN_PASS` environment variables.)*
 
 ## Features
-- Official **Global India Education** crest & Study in India logo throughout
+- Official **Global India Education** logo throughout
 - Full catalog of **13 Regular/On-Campus courses** and **8 Online degree courses** with search, category filter pills, and course detail modals
 - Viewable & downloadable official brochure flyer modal
 - Quick Free Counseling form on the homepage + dedicated 4-section **Student Enquiry Portal**
@@ -30,7 +30,7 @@ Open in your browser:
 - Real **SQLite database** (`data/enquiries.db`) with automatic offline `localStorage` fallback if opened directly as `file://`
 
 ## Brand Contact Details
-- **Contact Person:** Mr. Karn
+- **Offices / Regional Desks:** Delhi (Dwarka), Andhra Pradesh (AP), and Assam
 - **Phone / WhatsApp:** +91-7364945526
 - **Email:** admission@globalindiaeducation.com
 

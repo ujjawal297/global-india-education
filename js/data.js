@@ -2,11 +2,10 @@
 window.GIE_DATA = {
   brand: {
     name: "Global India Education",
-    subtitle: "Study in India",
+    subtitle: "Admission Guidance",
     tagline: "Direct Admission in Top Private Colleges",
     slogan: "Your Career... Our Priority...",
     footerSlogan: "Choose the Right Path... Build a Better Future...",
-    contactPerson: "Mr. Karn",
     phoneDisplay: "+91-7364945526",
     phoneHref: "+917364945526",
     whatsapp: "917364945526",
@@ -36,9 +35,9 @@ window.GIE_DATA = {
     { name: "Delhi NCR", count: "120+ Colleges", tag: "Head Office", icon: "DL" },
     { name: "Bengaluru", count: "95+ Colleges", tag: "Tech & Nursing", icon: "BL" },
     { name: "Pune", count: "85+ Colleges", tag: "Engg. & Mgmt", icon: "PN" },
-    { name: "Kolkata & WB", count: "80+ Colleges", tag: "INC / WBJEE", icon: "WB" },
     { name: "Mumbai", count: "70+ Colleges", tag: "PCI / B-School", icon: "MB" },
-    { name: "Siliguri", count: "45+ Colleges", tag: "Branch Office", icon: "SG" },
+    { name: "Andhra Pradesh", count: "60+ Colleges", tag: "Regional Desk", icon: "AP" },
+    { name: "Assam", count: "45+ Colleges", tag: "Regional Desk", icon: "AS" },
   ],
 
   streams: [
@@ -72,12 +71,12 @@ window.GIE_DATA = {
       course: "B.Tech (CSE / Civil / Mechanical / Aero)",
     },
     {
-      title: "East India ANM / GNM & Engg. Desk",
-      city: "Siliguri & Kolkata",
-      badge: "WBNC • WBJEE",
+      title: "Andhra Pradesh & Assam Admission Desk",
+      city: "AP & Assam",
+      badge: "Regional Desks",
       tone: "med",
       image: "assets/campus-library.jpg",
-      desc: "In-person counseling at our Siliguri branch for West Bengal, Bihar, Jharkhand & North-East students seeking Nursing, Pharmacy & B.Tech seats.",
+      desc: "Dedicated admission counseling for students from Andhra Pradesh (AP) and Assam seeking ANM, GNM, Nursing, Pharmacy, Paramedical & B.Tech seats.",
       course: "ANM (Auxiliary Nurse Midwifery)",
     },
     {
@@ -177,13 +176,22 @@ window.GIE_DATA = {
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Academic+Plaza+Golf+Link+DDA+Dwarka+New+Delhi+110077",
     },
     {
-      type: "Branch Office",
-      city: "Siliguri Office",
-      address: "Opposite Vedant Coaching Classes, Baghajatin Colony, Pradhan Nagar, Siliguri, West Bengal – 734003",
+      type: "Regional Desk",
+      city: "Andhra Pradesh (AP)",
+      address: "Dedicated Admission Counseling & Support Desk — Serving Students Across Andhra Pradesh",
       phoneDisplay: "+91 7364945526",
       phoneHref: "+917364945526",
       email: "admission@globalindiaeducation.com",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pradhan+Nagar+Baghajatin+Colony+Siliguri+West+Bengal+734003",
+      mapsUrl: "enquiry.html?city=Andhra%20Pradesh",
+    },
+    {
+      type: "Regional Desk",
+      city: "Assam",
+      address: "Dedicated Admission Counseling & Support Desk — Serving Students Across Assam & North-East",
+      phoneDisplay: "+91 7364945526",
+      phoneHref: "+917364945526",
+      email: "admission@globalindiaeducation.com",
+      mapsUrl: "enquiry.html?city=Assam",
     },
   ],
 

@@ -3310,3 +3310,23 @@ tbody tr:hover {
     padding: 22px;
   }
 }
+
+/* 3-Column Offices Grid (Delhi, AP, Assam) */
+.offices-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .offices-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep circular logo crisp everywhere */
+.brand-crest,
+.hero-card-logo,
+.footer-brand img {
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+}
