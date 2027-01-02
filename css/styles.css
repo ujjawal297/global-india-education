@@ -3330,3 +3330,69 @@ tbody tr:hover {
   object-fit: cover;
   background: #ffffff;
 }
+
+/* Split Hero Layout (Search + Callback Form Above the Fold) */
+.portal-hero-split {
+  padding: 52px 0 88px;
+}
+
+.portal-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 440px);
+  gap: 36px;
+  align-items: center;
+}
+
+.portal-hero-left {
+  text-align: left;
+}
+
+.portal-hero-left h1 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  text-align: left;
+}
+
+.portal-hero-left .portal-hero-sub {
+  margin: 14px 0 24px;
+  text-align: left;
+  max-width: 600px;
+}
+
+.portal-hero-left .hero-search-wrap {
+  margin: 0;
+  max-width: 100%;
+}
+
+.portal-hero-left .trending-chips,
+.portal-hero-left .medical-badge-strip {
+  justify-content: flex-start;
+}
+
+.portal-hero-card {
+  color: var(--ink);
+  text-align: left;
+}
+
+@media (max-width: 980px) {
+  .portal-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .portal-hero-left,
+  .portal-hero-left h1,
+  .portal-hero-left .portal-hero-sub {
+    text-align: center;
+  }
+  .portal-hero-left .portal-hero-sub {
+    margin: 14px auto 22px;
+  }
+  .portal-hero-left .trending-chips,
+  .portal-hero-left .medical-badge-strip {
+    justify-content: center;
+  }
+  .portal-hero-card {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
